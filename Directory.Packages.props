@@ -26,10 +26,10 @@
   </ItemGroup>
 
   <ItemGroup Label="Testing — TUnit 1.44.*">
-    <PackageVersion Include="TUnit"                  Version="1.44.39" />
-    <PackageVersion Include="TUnit.Core"             Version="1.44.39" />
-    <PackageVersion Include="TUnit.Assertions"       Version="1.44.39" />
-    <PackageVersion Include="TUnit.Engine"           Version="1.44.39" />
+    <PackageVersion Include="TUnit"                  Version="1.88.0" />
+    <PackageVersion Include="TUnit.Core"             Version="1.88.0" />
+    <PackageVersion Include="TUnit.Assertions"       Version="1.88.0" />
+    <PackageVersion Include="TUnit.Engine"           Version="1.88.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.10.1"  />
     <PackageVersion Include="coverlet.collector"     Version="10.0.1"  />
   </ItemGroup>
