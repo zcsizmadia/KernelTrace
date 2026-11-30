@@ -11,7 +11,7 @@ kernel events as strongly-typed .NET structs — all without spawning a sidecar 
 | **OS** | Linux kernel 5.8+ (ring-buffer API required) |
 | **Capability** | `CAP_BPF` + `CAP_PERFMON` (or run as root) |
 | **BTF** | `/sys/kernel/btf/vmlinux` must exist (enabled by `CONFIG_DEBUG_INFO_BTF=y`) |
-| **.NET SDK** | .NET 11 SDK to build; the package targets .NET 10 and 11 |
+| **.NET SDK** | .NET 10 or .NET 11 (the package targets net10.0 and net11.0) |
 | **libbpf** | 1.0+ (`apt install libbpf-dev` / `dnf install libbpf-devel`) |
 
 ## Installation

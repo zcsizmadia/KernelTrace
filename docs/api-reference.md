@@ -112,8 +112,11 @@ Configuration for a `KernelTraceSession`.
 
 ### `ProbeSpec` hierarchy
 
-> `abstract class`  
+> `closed class` (C# 15): only these four probe types exist; the class can't be subclassed outside KernelTrace.  
 > Namespace: `KernelTrace.Probes`
+>
+> With a C# 15 compiler (.NET 11 SDK), a `switch` over the four types is exhaustive.
+> Older compilers don't know `closed` types and still need a `_` arm (warning CS8509).
 
 #### `TracepointSpec`
 

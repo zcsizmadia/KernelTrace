@@ -12,10 +12,14 @@ updates:
         patterns:
           - "Microsoft.Extensions.*"
     ignore:
-      # The source generator can't reference a newer Roslyn than the SDK's compiler
-      # (CS9057). Bump this by hand when the SDK in global.json/CI ships a newer one.
+      # The source generator is loaded by the consumer's compiler, so it must reference
+      # the Roslyn of the oldest supported SDK (CS9057 otherwise). Bump it by hand only
+      # when the oldest supported SDK changes.
       - dependency-name: "Microsoft.CodeAnalysis.CSharp"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Each target framework depends on its own runtime's Microsoft.Extensions major
+      # (net10.0 -> 10.x, net11.0 -> 11.x). Major bumps come with target-framework changes.
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
