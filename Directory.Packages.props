@@ -8,7 +8,19 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
 
-  <ItemGroup Label="Microsoft.Extensions">
+  <!--
+    Microsoft.Extensions: each target framework depends on the version its own
+    runtime ships, so .NET 10 consumers aren't pulled up to the 11.x packages.
+  -->
+  <ItemGroup Label="Microsoft.Extensions (net10.0)" Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions"             Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions"             Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Options"                           Version="10.0.15" />
+    <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions"  Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup Label="Microsoft.Extensions (net11.0)" Condition="'$(TargetFramework)' != 'net10.0'">
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions"             Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions"             Version="11.0.0" />
@@ -16,16 +28,19 @@
     <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions"  Version="11.0.0" />
   </ItemGroup>
 
+  <!--
+    The source generator ships in the package and is loaded by the CONSUMER's
+    compiler, which refuses a generator built against a newer Roslyn (CS9057).
+    Keep Microsoft.CodeAnalysis.CSharp at the Roslyn of the oldest supported SDK:
+    5.0.0 = .NET 10 SDK 10.0.100.
+  -->
   <ItemGroup Label="Roslyn / Source Generators">
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp"   Version="5.9.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp"   Version="5.0.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.9.0" />
   </ItemGroup>
 
-  <ItemGroup Label="ASP.NET Core">
-    <PackageVersion Include="Microsoft.AspNetCore.App.Ref" Version="10.0.8" />
-  </ItemGroup>
 
-  <ItemGroup Label="Testing — TUnit 1.44.*">
+  <ItemGroup Label="Testing">
     <PackageVersion Include="TUnit"                  Version="1.90.0" />
     <PackageVersion Include="TUnit.Core"             Version="1.90.0" />
     <PackageVersion Include="TUnit.Assertions"       Version="1.90.0" />
