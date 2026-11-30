@@ -7,7 +7,13 @@
 // The function__entry / function__return probes require a debug build
 // (python3-dbg on Debian/Ubuntu) and are NOT used here.
 
+/* vmlinux.h is generated from kernel BTF and contains anonymous struct/union
+ * members that clang reports as -Wmissing-declarations. Silence that warning
+ * for the generated header only. */
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wmissing-declarations"
 #include "vmlinux.h"
+#pragma clang diagnostic pop
 #include <bpf/bpf_helpers.h>
 #include <bpf/bpf_tracing.h>
 #include <bpf/usdt.bpf.h>
