@@ -9,7 +9,7 @@ ring buffer — all from within your own process, with zero sidecars or agents.
 [![NuGet](https://img.shields.io/nuget/v/KernelTrace.svg)](https://www.nuget.org/packages/KernelTrace)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Platform: Linux](https://img.shields.io/badge/platform-linux-blue)
-![.NET: 8 | 9 | 10](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010-purple)
+![.NET: 10 | 11](https://img.shields.io/badge/.NET-10%20%7C%2011-purple)
 
 ---
 
