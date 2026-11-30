@@ -10,7 +10,7 @@ namespace KernelTrace.Probes;
 ///   <item><see cref="UsdtSpec"/> — USDT (Userland Statically Defined Trace) probes</item>
 /// </list>
 /// </summary>
-public abstract class ProbeSpec
+public closed class ProbeSpec
 {
     /// <summary>
     /// Optional human-readable label used in logging and metrics.
