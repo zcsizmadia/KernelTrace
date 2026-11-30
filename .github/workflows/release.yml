@@ -26,7 +26,7 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
-            10.0.x
+            11.0.x
 
       - name: Download nuget packages from build workflow
         uses: dawidd6/action-download-artifact@v28
