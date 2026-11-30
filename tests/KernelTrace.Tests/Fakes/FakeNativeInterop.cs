@@ -13,6 +13,9 @@ internal sealed class FakeNativeInterop : INativeInterop
     /// <summary>Records each attach call for assertion in tests.</summary>
     public List<string> AttachedProbes { get; } = [];
 
+    /// <summary>Records the programSection argument of each uprobe/USDT attach call.</summary>
+    public List<string?> ProgramSections { get; } = [];
+
     /// <summary>Tracks how many times Poll was called.</summary>
     public int PollCallCount { get; private set; }
 
@@ -76,9 +79,10 @@ internal sealed class FakeNativeInterop : INativeInterop
         return new FakeAttachmentHandle(AttachedProbes.Count);
     }
 
-    public AttachmentHandle AttachUprobe(KernelProbeHandle session, string binaryPath, ulong offset, bool returnProbe = false, string? programSection = null)
+    public AttachmentHandle AttachUprobe(KernelProbeHandle session, string binaryPath, ulong offset, bool returnProbe, string? programSection)
     {
         AttachedProbes.Add($"{(returnProbe ? "uretprobe" : "uprobe")}:{binaryPath}+0x{offset:x}");
+        ProgramSections.Add(programSection);
         return new FakeAttachmentHandle(AttachedProbes.Count);
     }
 
@@ -112,9 +116,10 @@ internal sealed class FakeNativeInterop : INativeInterop
     // ── USDT probes ───────────────────────────────────────────────────────────
 
     public AttachmentHandle AttachUsdt(KernelProbeHandle session, int pid,
-        string binaryPath, string provider, string name, string? programSection = null)
+        string binaryPath, string provider, string name, string? programSection)
     {
         AttachedProbes.Add($"usdt:{provider}:{name}");
+        ProgramSections.Add(programSection);
         return new FakeAttachmentHandle(1);
     }
 

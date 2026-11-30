@@ -48,7 +48,7 @@ internal sealed class LibBpfInterop : INativeInterop
         return new AttachmentHandle(ptr);
     }
 
-    public AttachmentHandle AttachUprobe(KernelProbeHandle session, string binaryPath, ulong offset, bool returnProbe = false, string? programSection = null)
+    public AttachmentHandle AttachUprobe(KernelProbeHandle session, string binaryPath, ulong offset, bool returnProbe, string? programSection)
     {
         var ptr = NativeMethods.AttachUprobe(
             session.DangerousGetHandle(), binaryPath, offset, returnProbe, programSection, out var err);
@@ -154,7 +154,7 @@ internal sealed class LibBpfInterop : INativeInterop
     // ── USDT probes ───────────────────────────────────────────────────────────
 
     public AttachmentHandle AttachUsdt(KernelProbeHandle session, int pid,
-        string binaryPath, string provider, string name, string? programSection = null)
+        string binaryPath, string provider, string name, string? programSection)
     {
         var ptr = NativeMethods.AttachUsdt(
             session.DangerousGetHandle(), pid, binaryPath, provider, name,

@@ -36,7 +36,7 @@ internal interface INativeInterop
     AttachmentHandle AttachKprobe(KernelProbeHandle session, string functionName, bool returnProbe = false);
 
     /// <summary>Attaches a uprobe to a user-space binary at the given offset.</summary>
-    AttachmentHandle AttachUprobe(KernelProbeHandle session, string binaryPath, ulong offset, bool returnProbe = false, string? programSection = null);
+    AttachmentHandle AttachUprobe(KernelProbeHandle session, string binaryPath, ulong offset, bool returnProbe, string? programSection);
 
     /// <summary>
     /// Attaches a USDT (Userland Statically Defined Trace) probe.
@@ -51,7 +51,7 @@ internal interface INativeInterop
     /// <c>usdt</c> program in the object.
     /// </param>
     AttachmentHandle AttachUsdt(KernelProbeHandle session, int pid, string binaryPath,
-        string provider, string name, string? programSection = null);
+        string provider, string name, string? programSection);
 
     /// <summary>Detaches and frees an attachment.</summary>
     void Detach(AttachmentHandle attachment);

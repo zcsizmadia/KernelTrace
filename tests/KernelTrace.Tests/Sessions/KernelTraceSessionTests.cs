@@ -63,6 +63,69 @@ public sealed class KernelTraceSessionTests
         await Assert.That(fake.AttachedProbes.Count).IsEqualTo(2);
     }
 
+    // ── Program section is passed through on both attach paths ───────────────
+
+    [Test]
+    public async Task CreateAsync_Uprobe_PassesProgramSection()
+    {
+        var fake = new FakeNativeInterop();
+        using var tmpFile = new TempProbeFile();
+
+        var options = new SessionOptions
+        {
+            ProbePath = tmpFile.Path,
+            ValidateStructLayouts = false,
+            Probes = [
+                new UprobeSpec { BinaryPath = "/usr/bin/app", Offset = 0x10, ProgramSection = "uprobe/second_handler" },
+            ],
+        };
+
+        await using var session = await KernelTraceSession.CreateAsync(options, fake);
+
+        await Assert.That(fake.ProgramSections.Count).IsEqualTo(1);
+        await Assert.That(fake.ProgramSections[0]).IsEqualTo("uprobe/second_handler");
+    }
+
+    [Test]
+    public async Task AttachAsync_Uprobe_PassesProgramSection()
+    {
+        var fake = new FakeNativeInterop();
+        using var tmpFile = new TempProbeFile();
+
+        var options = new SessionOptions
+        {
+            ProbePath = tmpFile.Path,
+            ValidateStructLayouts = false,
+        };
+
+        await using var session = await KernelTraceSession.CreateAsync(options, fake);
+        await session.AttachAsync(
+            new UprobeSpec { BinaryPath = "/usr/bin/app", Offset = 0x10, ProgramSection = "uprobe/second_handler" });
+
+        await Assert.That(fake.ProgramSections.Count).IsEqualTo(1);
+        await Assert.That(fake.ProgramSections[0]).IsEqualTo("uprobe/second_handler");
+    }
+
+    [Test]
+    public async Task AttachAsync_Usdt_PassesProgramSection()
+    {
+        var fake = new FakeNativeInterop();
+        using var tmpFile = new TempProbeFile();
+
+        var options = new SessionOptions
+        {
+            ProbePath = tmpFile.Path,
+            ValidateStructLayouts = false,
+        };
+
+        await using var session = await KernelTraceSession.CreateAsync(options, fake);
+        await session.AttachAsync(
+            new UsdtSpec { Pid = 1234, BinaryPath = "/usr/bin/python3", Provider = "python", Name = "function__entry", ProgramSection = "usdt/py_entry" });
+
+        await Assert.That(fake.ProgramSections.Count).IsEqualTo(1);
+        await Assert.That(fake.ProgramSections[0]).IsEqualTo("usdt/py_entry");
+    }
+
     // ── ReadAsync<T> — streams events ─────────────────────────────────────────
 
     [Test]

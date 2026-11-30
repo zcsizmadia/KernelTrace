@@ -378,7 +378,7 @@ public sealed class KernelTraceSession : IAsyncDisposable
             {
                 TracepointSpec tp => _interop.AttachTracepoint(_sessionHandle, tp.Category, tp.Name),
                 KprobeSpec kp    => _interop.AttachKprobe(_sessionHandle, kp.FunctionName, kp.ReturnProbe),
-                UprobeSpec up    => _interop.AttachUprobe(_sessionHandle, up.BinaryPath, up.Offset, up.ReturnProbe),
+                UprobeSpec up    => _interop.AttachUprobe(_sessionHandle, up.BinaryPath, up.Offset, up.ReturnProbe, up.ProgramSection),
                 UsdtSpec us      => _interop.AttachUsdt(_sessionHandle, us.Pid, us.BinaryPath, us.Provider, us.Name, us.ProgramSection),
             };
         }, cancellationToken).ConfigureAwait(false);
