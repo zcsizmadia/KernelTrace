@@ -11,6 +11,11 @@ updates:
       microsoft-extensions:
         patterns:
           - "Microsoft.Extensions.*"
+    ignore:
+      # The source generator can't reference a newer Roslyn than the SDK's compiler
+      # (CS9057). Bump this by hand when the SDK in global.json/CI ships a newer one.
+      - dependency-name: "Microsoft.CodeAnalysis.CSharp"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
