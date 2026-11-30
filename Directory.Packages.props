@@ -8,7 +8,19 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
 
-  <ItemGroup Label="Microsoft.Extensions">
+  <!--
+    Microsoft.Extensions 11.x only supports net10.0+. net8.0/net9.0 stay on 10.x so
+    consumers on those frameworks don't get an unsupported dependency.
+  -->
+  <ItemGroup Label="Microsoft.Extensions" Condition="'$(TargetFramework)' != 'net8.0' and '$(TargetFramework)' != 'net9.0'">
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions"             Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions"             Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Options"                           Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions"  Version="11.0.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Microsoft.Extensions (net8.0 / net9.0)" Condition="'$(TargetFramework)' == 'net8.0' or '$(TargetFramework)' == 'net9.0'">
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
     <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions"             Version="10.0.8" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions"             Version="10.0.8" />
