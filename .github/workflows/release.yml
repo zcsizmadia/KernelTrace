@@ -34,8 +34,9 @@ jobs:
         with:
           workflow: build.yml
           workflow_conclusion: success
-          branch: main             # Strictly target the main branch
-          commit: ${{ github.sha }} # Only packages built from the released commit
+          # Only packages built from the released commit. The action doesn't allow
+          # `branch` together with `commit`; the job's `if:` already limits releases to main.
+          commit: ${{ github.sha }}
           name: nuget-packages
           path: ./nupkgs
           check_artifacts: true    # Ensures the workflow actually has the named artifact
