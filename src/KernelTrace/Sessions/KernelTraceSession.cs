@@ -189,7 +189,6 @@ public sealed class KernelTraceSession : IAsyncDisposable
                         KprobeSpec kp    => interop.AttachKprobe(sessionHandle, kp.FunctionName, kp.ReturnProbe),
                         UprobeSpec up    => interop.AttachUprobe(sessionHandle, up.BinaryPath, up.Offset, up.ReturnProbe, up.ProgramSection),
                         UsdtSpec us      => interop.AttachUsdt(sessionHandle, us.Pid, us.BinaryPath, us.Provider, us.Name, us.ProgramSection),
-                        _ => throw new NotSupportedException($"Unsupported probe type: {probe.GetType().Name}"),
                     };
 
                     attachments.Add(attachment);
@@ -381,7 +380,6 @@ public sealed class KernelTraceSession : IAsyncDisposable
                 KprobeSpec kp    => _interop.AttachKprobe(_sessionHandle, kp.FunctionName, kp.ReturnProbe),
                 UprobeSpec up    => _interop.AttachUprobe(_sessionHandle, up.BinaryPath, up.Offset, up.ReturnProbe),
                 UsdtSpec us      => _interop.AttachUsdt(_sessionHandle, us.Pid, us.BinaryPath, us.Provider, us.Name, us.ProgramSection),
-                _ => throw new NotSupportedException($"Unsupported probe type: {probe.GetType().Name}"),
             };
         }, cancellationToken).ConfigureAwait(false);
 
