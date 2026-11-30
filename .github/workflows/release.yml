@@ -18,6 +18,7 @@ jobs:
       actions: read     # To download from build.yml
       contents: write   # To upload assets to the Release
       packages: write   # To push to GitHub Packages
+      id-token: write   # For NuGet trusted publishing (OIDC)
 
     steps:
       - uses: actions/checkout@v7
@@ -90,12 +91,20 @@ jobs:
             fi
           done
 
+      # Trusted publishing: exchanges the workflow's OIDC token for a
+      # short-lived nuget.org API key (policy: zcsizmadia/KernelTrace, release.yml).
+      - name: NuGet login (OIDC)
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: zcsizmadia
+
       - name: Publish to NuGet.org
         shell: bash
         run: |
           for NUPKG in $TARGET_NUPKGS; do
             dotnet nuget push "./nupkgs/$NUPKG.$TAG_VERSION.nupkg" \
-              --api-key "${{ secrets.NUGET_API_KEY }}" \
+              --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
               --source https://api.nuget.org/v3/index.json \
               --skip-duplicate
             # NuGet.org symbol server (symbols.nuget.org) accepts .snupkg files,
@@ -103,7 +112,7 @@ jobs:
             # GitHub Packages does NOT support .snupkg — only push here.
             if [[ -f "./nupkgs/$NUPKG.$TAG_VERSION.snupkg" ]]; then
               dotnet nuget push "./nupkgs/$NUPKG.$TAG_VERSION.snupkg" \
-                --api-key "${{ secrets.NUGET_API_KEY }}" \
+                --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
                 --source https://api.nuget.org/v3/index.json \
                 --skip-duplicate
             fi
