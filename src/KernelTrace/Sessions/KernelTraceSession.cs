@@ -60,11 +60,7 @@ public sealed class KernelTraceSession : IAsyncDisposable
     private int _disposed;
 
     // Set of struct names that have been BTF-validated in this session.
-#if NET9_0_OR_GREATER
     private readonly Lock _validatedStructsLock = new();
-#else
-    private readonly object _validatedStructsLock = new();
-#endif
     private readonly HashSet<Type> _validatedStructs = [];
 
     // ── Metrics ──────────────────────────────────────────────────────────────

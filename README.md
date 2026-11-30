@@ -327,7 +327,7 @@ Sample results on a 3.6 GHz Zen 3 core:
 ## Requirements
 
 - Linux kernel ≥ 5.8 with `CONFIG_DEBUG_INFO_BTF=y`
-- .NET 8, 9, or 10 (multi-targeted)
+- .NET 10 or 11 (multi-targeted)
 - libbpf ≥ 1.0
 - clang ≥ 14 (for compiling custom probes)
 - `CAP_BPF` + `CAP_PERFMON` at runtime (see [Privileges](#privileges))
