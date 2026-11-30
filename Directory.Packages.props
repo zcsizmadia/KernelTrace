@@ -52,7 +52,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Code Quality">
-    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.342" />
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.343" />
   </ItemGroup>
 
   <ItemGroup Label="CLI">
