@@ -41,10 +41,10 @@
 
 
   <ItemGroup Label="Testing">
-    <PackageVersion Include="TUnit"                  Version="1.90.1" />
-    <PackageVersion Include="TUnit.Core"             Version="1.90.1" />
-    <PackageVersion Include="TUnit.Assertions"       Version="1.90.1" />
-    <PackageVersion Include="TUnit.Engine"           Version="1.90.1" />
+    <PackageVersion Include="TUnit"                  Version="1.90.6" />
+    <PackageVersion Include="TUnit.Core"             Version="1.90.6" />
+    <PackageVersion Include="TUnit.Assertions"       Version="1.90.6" />
+    <PackageVersion Include="TUnit.Engine"           Version="1.90.6" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0"  />
     <PackageVersion Include="coverlet.collector"     Version="10.1.1"  />
   </ItemGroup>
